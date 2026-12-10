@@ -1,9 +1,9 @@
-FROM alpine:3.22.2 AS download
+FROM alpine:3.25.0 AS download
 RUN apk add --no-cache ca-certificates curl
 COPY build/juicesync/download.sh /tmp/download.sh
 RUN sh /tmp/download.sh amd64
 
-FROM alpine:3.22.2
+FROM alpine:3.25.0
 RUN apk add --no-cache ca-certificates
 COPY --from=download /opt/juicefs /opt/juicefs
 ENV JUICEFS_VERSION=1.2.0
